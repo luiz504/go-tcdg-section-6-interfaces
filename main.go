@@ -7,25 +7,26 @@ func main() {
 	eb := englishBot{}
 	sb := spanishBot{}
 
-	printEnGreeting(eb)
-	printSpGreeting(sb)
+	printGreeting(eb)
+	printGreeting(sb)
 }
 
+type bot interface {
+	getGreeting() string
+}
 type englishBot struct{}
 type spanishBot struct{}
 
 func (eb englishBot) getGreeting() string {
-	return "Hello"
+	//Very custom logic for generating english greeting
+	return "Hi There!"
 }
 
 func (sb spanishBot) getGreeting() string {
-	return "Hola"
+	//Very custom logic for generating spanish greeting
+	return "Hola todo traks?"
 }
 
-func printEnGreeting(eb englishBot) {
-	fmt.Println(eb.getGreeting())
-}
-
-func printSpGreeting(sb spanishBot) {
-	fmt.Println(sb.getGreeting())
+func printGreeting(b bot) {
+	fmt.Println(b.getGreeting())
 }
