@@ -3,7 +3,6 @@ package main
 import "fmt"
 
 func main() {
-
 	eb := englishBot{}
 	sb := spanishBot{}
 
@@ -14,6 +13,7 @@ func main() {
 type bot interface {
 	getGreeting() string
 }
+
 type englishBot struct{}
 type spanishBot struct{}
 
