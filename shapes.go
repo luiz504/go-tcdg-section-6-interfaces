@@ -2,15 +2,14 @@ package main
 
 import "fmt"
 
+type shape interface {
+	getArea() float64
+}
 type triangle struct {
 	base, height float64
 }
 type square struct {
 	sideLength float64
-}
-
-type shape interface {
-	getArea() float64
 }
 
 func (t triangle) getArea() float64 {
@@ -26,8 +25,8 @@ func printArea(s shape) {
 }
 
 func runShapesExercise() {
-	t := triangle{base: 3, height: 4}
-	s := square{sideLength: 5}
+	t := triangle{base: 10, height: 10}
+	s := square{sideLength: 10}
 	printArea(t)
 	printArea(s)
 }
