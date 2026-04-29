@@ -3,5 +3,6 @@ package main
 func main() {
 	// runBotExercise()
 	// runHttpExercise()
-	runShapesExercise()
+	// runShapesExercise()
+	runHardModeAssignment()
 }

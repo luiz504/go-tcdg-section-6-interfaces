@@ -43,3 +43,12 @@ In JS, you might expect `buffer = stream.read()`. In Go, the `Read(p []byte)` si
 
 * **Pre-allocation:** By passing a slice into `Read`, the caller controls the memory.
 * **Optimization:** You can reuse the same buffer multiple times in a loop, preventing the Garbage Collector from having to clean up thousands of small objects created by multiple return values.
+
+## Challenges notes
+
+* The runtime command `go run ...` does not support text files placed before or between `.go` files; it fails because it tries to compile them.
+* The `os.Args` slice does not include compiled `.go` files; index `0` contains the program path (a temporary binary), and the subsequent indexes contain the passed arguments.
+* Accessing a slice element that doesn’t exist will cause a panic.
+* The `os.Open` returns a `*os.File` type, which implements the `io.Reader` interfaces, don't get fulled trying to search the methods,
+this resolver may not be in the same file, hove the struct to mind its methods.
+* `os.Open` returns a `*os.File`, which implements the `io.Reader` interface. It’s confusing to search for methods by name—the implementation may not be in the same file; hover the struct in your IDE to see its method set and jump to the definitions.
